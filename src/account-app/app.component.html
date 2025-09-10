@@ -1,0 +1,51 @@
+<div class="row" *ngIf="!isProperTimezone && !isAlertClosed">
+
+	<div class="col s12">
+		<div class="card materialize-red darken-1">
+			<div class="row">
+
+				<div class="col s12 m10">
+					<div class="card-content white-text">
+						<h4>На Вашем устройстве установлен неверный часовой пояс</h4>
+						<p>Для корректной работы функций личного кабинета устройство должно быть настроено на московское время (UTC+3 без перехода на зимнее время)</p>
+					</div>
+				</div>
+
+				<div class="col s12 m2">
+					<a (click)="isAlertClosed = true"><i class="material-icons">close</i></a>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+</div>
+
+<div class="row">
+
+	<div class="col s12 l2">
+		<ul>
+			<li><a routerLink="/reservations" class="collapsible-header waves-effect waves-grey" style="border: 0; color: rgba(0,0,0,.7);">
+				<!--<i class="material-icons">group_add</i>-->
+				Мои брони
+			</a></li>
+			<li><a routerLink="/reservations/matcher" class="collapsible-header waves-effect waves-grey" style="border: 0; color: rgba(0,0,0,.7);">
+				Подбор брони
+			</a></li>
+			<li><a routerLink="/profile" class="collapsible-header waves-effect waves-grey" style="border: 0; color: rgba(0,0,0,.7);">
+				Мой профиль
+			</a></li>
+			<li><a routerLink="/notifications" class="collapsible-header waves-effect waves-grey" style="border: 0; color: rgba(0,0,0,.7);">
+				Оповещения
+			</a></li>
+			<li><a (click)="logOut()" class="collapsible-header waves-effect waves-grey" style="border: 0; color: rgba(0,0,0,.7);">
+				Выход
+			</a></li>
+		</ul>
+	</div>
+
+	<div class="col s12 l10">
+		<router-outlet></router-outlet>
+	</div>
+
+</div>

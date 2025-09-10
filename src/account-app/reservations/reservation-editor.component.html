@@ -1,0 +1,169 @@
+<!--
+<h3 *ngIf="backRouteUrl" class="header">
+	&lt;!&ndash;<a (click)="onBackClick($event)">&ndash;&gt;
+	&lt;!&ndash;<a (click)="onBackClick($event)" [href]="backRouteUrl">&ndash;&gt;
+	<a [routerUrlLink]="backRouteUrl">
+		<i class="material-icons small">arrow_back</i>
+		Назад
+	</a>
+</h3>
+-->
+
+<h4>Бронирование кабинета</h4>
+
+<sr-reservation-confirmation-modal #confirmationModal></sr-reservation-confirmation-modal>
+
+<div class="card">
+
+	<form materialize [formGroup]="reservationForm" novalidate class="col s12">
+
+		<div class="row">
+
+			<div class="input-field col s12 m3">
+<!--				Кабинет {{ reservationForm.controls['cabinet'].value }} -->
+								<select materialize="material_select" [formControl]="reservationForm.controls['cabinet']" [class.invalid]="isInvalidControl('cabinet')" id="cabinet">
+									<option value="" disabled></option>
+									<option *ngFor="let cabinet of cabinets" [value]="cabinet" [disabled]="reservation?.cabinetLimit && cabinet != reservation.cabinetLimit">{{ cabinet }}</option>
+								</select>
+								<label [attr.data-error]="formErrors.cabinet" for="cabinet">Кабинет</label>
+			</div>
+
+		</div>
+
+		<div class="row">
+
+			<div class="input-field col s12">
+
+				{{ reservationForm.controls['date'].value }}
+<!--
+				<label [class.active]="isInvalidDatetimeControl()" [attr.data-error]="formErrors['dates.start']" for="date">Дата</label>
+				<input
+					materialize="pickadate"
+					[formControl]="reservationForm.controls['date']"
+					[readonly]="reservation?.dateLimit && reservation.date === reservation.dateLimit"
+					[class.invalid]="isInvalidDatetimeControl()"
+
+					type="text"
+					id="date"
+				>
+-->
+			</div>
+
+			<div class="input-field col s12">
+				<sr-time-range
+					[grid]="true"
+					[startControl]="reservationForm.controls['timeStart']"
+					[endControl]="reservationForm.controls['timeEnd']"
+					[startLimit]="reservation.timeStartLimit"
+					[endLimit]="reservation.timeEndLimit"
+					[formError]="formErrors ? formErrors['dates.start'] : null"
+				></sr-time-range>
+			</div>
+
+		</div>
+
+		<div class="row">
+
+			<div class="input-field col s12 m3">
+				<select materialize="material_select" [formControl]="reservationForm.controls['kind']" [class.invalid]="isInvalidControl('kind')" id="kind">
+					<option value="" disabled></option>
+					<option value="indie">Индивид</option>
+					<option value="group">Группа</option>
+				</select>
+				<label [attr.data-error]="formErrors.kind" for="kind">Тип</label>
+			</div>
+<!--
+			<div class="input-field col s12 m3">
+				<select materialize="material_select" [formControl]="reservationForm.controls['state']" [class.invalid]="isInvalidControl('state')" id="state">
+					<option value="inactive">Неактивна</option>
+					<option value="active">Активна</option>
+					<option value="cancelled">Отменена</option>
+				</select>
+				<label [attr.data-error]="formErrors.state" for="state">Статус</label>
+			</div>
+-->
+
+		</div>
+
+		<div class="row">
+
+			<div class="input-field col s12">
+				<h5>К оплате:
+					<span *ngIf="reservationForm.controls['price'].value != null">
+						{{ reservationForm.controls['price'].value }}
+						<span class="rouble">Р</span>
+					</span>
+				</h5>
+				<p *ngIf="priceDescription">{{ priceDescription }}</p>
+			</div>
+<!--
+
+			<div class="input-field col s12 m3" [title]="priceDescription">
+				<input id="price" [formControl]="reservationForm.controls['price']" [class.invalid]="isInvalidControl('price')" type="text" readonly>
+				<label [class.active]="isActiveControl('price') || reservationForm.controls['price'].value" [attr.data-error]="formErrors.price" for="price">Стоимость</label>
+			</div>
+
+			<div class="input-field col s12 m3">
+				<input id="staff-price" [formControl]="reservationForm.controls['staffPrice']" [class.invalid]="isInvalidControl('staffPrice')" type="text">
+				<label [class.active]="isActiveControl('staffPrice')" [attr.data-error]="formErrors.staffPrice" for="staff-price">Измененная стоимость</label>
+			</div>
+
+			<div class="input-field col s12 m3">
+				<input id="payment-debt" [formControl]="reservationForm.controls['paymentDebt']" [class.invalid]="isInvalidControl('paymentDebt')" type="text">
+				<label [class.active]="isActiveControl('paymentDebt')" [attr.data-error]="formErrors.paymentDebt" for="payment-debt">Долг</label>
+			</div>
+-->
+
+		</div>
+
+		<!--
+		<div class="row">
+
+			<div class="col s12">
+				<h5>Транзакции</h5>
+			</div>
+
+			<div *ngFor="let transaction of transactions" class="input-field col s12">
+				<span>{{ transaction.datetime | date:'short' }}</span>,
+				<span>{{ transaction.amount }}</span>,
+				<span>{{ transaction.description }}</span>
+			</div>
+
+		</div>
+		-->
+
+		<div class="row">
+
+			<div class="input-field col s12 m6">
+				<textarea [formControl]="reservationForm.controls['note']" [class.invalid]="isInvalidControl('note')" id="note" class="materialize-textarea" maxlength="250" data-length="250"></textarea>
+				<label [class.active]="isActiveControl('note')" [attr.data-error]="formErrors.note" for="note">Примечание пользователя</label>
+			</div>
+
+		</div>
+<!--
+
+		<div class="row">
+
+			<div class="input-field col s12 m6">
+				<p *ngIf="reservation?.createdAt">Создано: {{ reservation.createdAt | date:'short' }}</p>
+			</div>
+
+			<div class="input-field col s12 m6">
+				<p *ngIf="reservation?.updatedAt">Изменено: {{ reservation.updatedAt | date:'short' }}</p>
+			</div>
+
+		</div>
+-->
+
+	</form>
+
+</div>
+
+<div class="row">
+	<div class="input-field col s12">
+		<button (click)="onSubmit()" class="btn waves-effect waves-light">
+			<i class="material-icons right">save</i>
+			Бронировать
+		</button>
+	</div>
+</div>

@@ -1,0 +1,352 @@
+/* Calendar */
+
+:host /deep/ .fc-now-indicator {
+	border: 0 solid rgba(229, 28, 35, 0.85);
+	/* z-index: 1; */
+	pointer-events: none;
+}
+
+
+:host /deep/ .fc-now-indicator.fc-now-indicator-line {
+	border: 0 solid rgba(229, 28, 35, 0.6);
+}
+
+:host /deep/ .fc-time-grid .fc-now-indicator-line {
+	border-top-width: 2px;
+}
+
+:host /deep/ .fc-ltr .fc-time-grid .fc-now-indicator-arrow {
+	border-width: 4px 0 4px 5px;
+}
+
+:host /deep/ .fc-now-indicator-arrow {
+	margin-top: -4px;
+}
+
+:host /deep/ .fc-content {
+    padding: 10px;
+    border-radius: 2px;
+    background-color: #64b5f6;
+    font-weight: 400;
+    border: 0!important;
+}
+
+:host /deep/ .fc-event {
+    border: 0!important;
+    background: none;
+}
+
+:host /deep/ .fc button {
+    background-image: none;
+    border: 0;
+    box-shadow: none;
+    background-color: transparent;
+    color: #343434;
+    cursor: pointer;
+    -webkit-transition: all .3s;
+    -moz-transition: all .3s;
+    -o-transition: all .3s;
+    transition: all .3s;
+}
+
+:host /deep/ .fc button:hover {
+    background-color: #f1f1f1;
+}
+
+:host /deep/ .fc-toolbar h2 {
+    font-size: 18px;
+}
+
+
+
+
+:host /deep/ .fc-unthemed .fc-divider,
+:host /deep/ .fc-unthemed .fc-popover,
+:host /deep/ .fc-unthemed .fc-row,
+:host /deep/ .fc-unthemed tbody,
+:host /deep/ .fc-unthemed td,
+:host /deep/ .fc-unthemed th,
+:host /deep/ .fc-unthemed thead {
+	border-color: #ccc;
+
+	/*Прозрачность накладывается*/
+	/*border-color: rgba(0, 0, 0, 0.1333);*/
+}
+
+
+:host /deep/ .fc-time-grid .fc-slats .fc-zone td {
+	border-top-color: #aaa;
+}
+
+:host /deep/ .fc-widget-header.fc-past {
+	background-color: #e9e9e9;
+}
+
+:host /deep/ .fc-past {
+	background-color: #eeeeee;
+}
+
+:host /deep/ .fc-widget-header.fc-today {
+	background-color: #fdfdc0;
+}
+
+:host /deep/ .fc-today {
+	background-color: #fefed0;
+}
+
+:host /deep/ .fc-cabinetDay-view .fc-event .fc-content {
+	text-align: start;
+	padding-left: 0.25em;
+	padding-right: 0.25em;
+}
+
+:host /deep/ .fc-cabinetDay-view .fc-event .fc-description {
+	z-index: 2;
+	padding-left: 0.25em;
+	padding-right: 0.25em;
+	font-size: .85em;
+	line-height: 1.3;
+}
+
+:host /deep/ .fc-time-grid .fc-slats td {
+	height: 1.1em;
+	border-bottom: 0;
+}
+
+:host /deep/ .fc-event {
+	border-radius: 0;
+	cursor: pointer; /* для отключенного редактирования */
+}
+
+:host /deep/ .fc-event .fc-content {
+	padding: 0;
+	border-radius: 0;
+	font-size: .85em;
+	line-height: 1.5;
+	text-align: center;
+}
+
+:host /deep/ .fc-event .fc-content i.right {
+	margin-left: 0
+}
+
+
+:host /deep/ .fc-axis.fc-time {
+	/* pointer-events: none; */
+	font-size: .85em; /* не должно быть меньше, чем высота ячейки */
+	/* line-height: 1.5; */
+}
+
+/* :host /deep/ .fc-axis.fc-time span {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+ */
+
+
+/*
+:host /deep/ .fc-event.fc-event-cabinet-1,
+:host /deep/ .fc-event.fc-event-cabinet-1 .fc-content {
+	background-color: #a32929;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-2,
+:host /deep/ .fc-event.fc-event-cabinet-2 .fc-content {
+	background-color: #b1365f;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-3,
+:host /deep/ .fc-event.fc-event-cabinet-3 .fc-content {
+	background-color: #42104a;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-4,
+:host /deep/ .fc-event.fc-event-cabinet-4 .fc-content {
+	background-color: #2952a3;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-5,
+:host /deep/ .fc-event.fc-event-cabinet-5 .fc-content {
+	background-color: #6b3304;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-6,
+:host /deep/ .fc-event.fc-event-cabinet-6 .fc-content {
+	background-color: #4e5d6c;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-7,
+:host /deep/ .fc-event.fc-event-cabinet-7 .fc-content {
+	background-color: #856508;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-8,
+:host /deep/ .fc-event.fc-event-cabinet-8 .fc-content {
+	background-color: #2f6213;
+}
+*/
+
+:host /deep/ .fc-event.fc-event-cabinet-1,
+:host /deep/ .fc-event.fc-event-cabinet-1 .fc-content {
+	background-color: #e53935;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-2,
+:host /deep/ .fc-event.fc-event-cabinet-2 .fc-content {
+	background-color: #ad1457;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-3,
+:host /deep/ .fc-event.fc-event-cabinet-3 .fc-content {
+	background-color: #5e35b1;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-4,
+:host /deep/ .fc-event.fc-event-cabinet-4 .fc-content {
+	background-color: #1976D2;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-5,
+:host /deep/ .fc-event.fc-event-cabinet-5 .fc-content {
+	background-color: #795548;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-6,
+:host /deep/ .fc-event.fc-event-cabinet-6 .fc-content {
+	background-color: #546e7a;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-7,
+:host /deep/ .fc-event.fc-event-cabinet-7 .fc-content {
+	background-color: #ef6c00;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-8,
+:host /deep/ .fc-event.fc-event-cabinet-8 .fc-content {
+	background-color: #43A047;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-1,
+:host /deep/ .fc-event.fc-event-cabinet-1 .fc-content {
+	background-color: #e53935;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-2,
+:host /deep/ .fc-event.fc-event-cabinet-2 .fc-content {
+	background-color: #ad1457;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-3,
+:host /deep/ .fc-event.fc-event-cabinet-3 .fc-content {
+	background-color: #5e35b1;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-4,
+:host /deep/ .fc-event.fc-event-cabinet-4 .fc-content {
+	background-color: #1976D2;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-5,
+:host /deep/ .fc-event.fc-event-cabinet-5 .fc-content {
+	background-color: #795548;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-6,
+:host /deep/ .fc-event.fc-event-cabinet-6 .fc-content {
+	background-color: #546e7a;
+}
+
+:host /deep/ .fc-event.fc-event-cabinet-7,
+:host /deep/ .fc-event.fc-event-cabinet-7 .fc-content {
+	background-color: #ef6c00;
+}
+
+
+:host /deep/ .fc-event {
+    -webkit-transition: opacity .3s;
+    -moz-transition: opacity .3s;
+    -o-transition: opacity .3s;
+    transition: opacity .3s;
+}
+
+:host /deep/ .filtered-cabinet-1 .fc-event-cabinet-1,
+:host /deep/ .filtered-cabinet-2 .fc-event-cabinet-2,
+:host /deep/ .filtered-cabinet-3 .fc-event-cabinet-3,
+:host /deep/ .filtered-cabinet-4 .fc-event-cabinet-4,
+:host /deep/ .filtered-cabinet-5 .fc-event-cabinet-5,
+:host /deep/ .filtered-cabinet-6 .fc-event-cabinet-6,
+:host /deep/ .filtered-cabinet-7 .fc-event-cabinet-7,
+:host /deep/ .filtered-cabinet-8 .fc-event-cabinet-8 {
+	opacity: 0.20;
+}
+
+:host /deep/ .filtered-cabinet-1 .fc-event-cabinet-1:hover,
+:host /deep/ .filtered-cabinet-2 .fc-event-cabinet-2:hover,
+:host /deep/ .filtered-cabinet-3 .fc-event-cabinet-3:hover,
+:host /deep/ .filtered-cabinet-4 .fc-event-cabinet-4:hover,
+:host /deep/ .filtered-cabinet-5 .fc-event-cabinet-5:hover,
+:host /deep/ .filtered-cabinet-6 .fc-event-cabinet-6:hover,
+:host /deep/ .filtered-cabinet-7 .fc-event-cabinet-7:hover,
+:host /deep/ .filtered-cabinet-8 .fc-event-cabinet-8:hover {
+	opacity: 0.6
+}
+
+/* кнопки бронирования */
+
+:host /deep/ .btn-small {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+}
+
+:host /deep/ .btn-small i {
+	font-size: 1.2rem;
+	line-height: 30px;
+}
+
+/* фильтр кабинетов */
+
+.button-group .btn {
+	padding-right: 1rem;
+	padding-left: 1rem;
+}
+
+.cabinet-legend {
+	display: inline-block;
+	width: 0.66rem;
+	height: 0.66rem;
+}
+.cabinet-legend-1 {
+	background-color: #e53935;
+}
+.cabinet-legend-2 {
+	background-color: #ad1457;
+}
+.cabinet-legend-3 {
+	background-color: #5e35b1;
+}
+.cabinet-legend-4 {
+	background-color: #1976D2;
+}
+.cabinet-legend-5 {
+	background-color: #795548;
+}
+.cabinet-legend-6 {
+	background-color: #546e7a;
+}
+.cabinet-legend-7 {
+	background-color: #ef6c00;
+}
+.cabinet-legend-8 {
+	background-color: #43A047;
+}
+
+/* TODO: тема */
+
+.btn.white {
+	color: #343434;
+}
+
+.btn, .btn-flat {
+	font-weight: 500;
+	font-size: 13px;
+}

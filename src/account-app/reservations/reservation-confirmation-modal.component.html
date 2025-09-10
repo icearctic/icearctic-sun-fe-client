@@ -1,0 +1,77 @@
+<div id="reservation-confirmation-modal" materialize="modal" [materializeParams]="[{ dismissible: false }]" [materializeActions]="modalActions" class="modal modal-fixed-footer">
+
+	<div class="modal-content" *ngIf="model">
+		<h4>Подтверждение бронирования</h4>
+		<div class="row">
+			<div class="col s12 m4"><b>Дата</b></div>
+			<div class="col s12 m8">{{ model.date || '-'}}</div>
+		</div>
+
+		<div class="row">
+			<div class="col s12 m4"><b>Время</b></div>
+			<div class="col s12 m8">{{ model.timeStart }}-{{ model.timeEnd }}</div>
+		</div>
+
+		<div class="row">
+			<div class="col s12 m4"><b>Кабинет</b></div>
+			<div class="col s12 m8">{{ model.cabinet || '-' }}</div>
+		</div>
+<!--
+		<div class="row">
+			<div class="col s12 m4"><b>Занят</b></div>
+			<div class="col s12 m8">{{ getClaimed(model.claimed) }}</div>
+		</div>
+-->
+		<div class="row">
+			<div class="col s12 m4"><b>Тип</b></div>
+			<div class="col s12 m8">{{ getKind(model.kind) }}</div>
+		</div>
+<!--
+
+		<div class="row">
+			<div class="col s12 m4"><b>Статус</b></div>
+			<div class="col s12 m8">{{ getState(model.state) }}</div>
+		</div>
+		<div class="row">
+			<div class="col s12 m4"><b>Оплата</b></div>
+			<div class="col s12 m8">{{ getPaymentState(model.paymentState) }}</div>
+		</div>
+-->
+		<div class="row">
+			<div class="col s12 m4"><b>Стоимость</b></div>
+			<div class="col s12 m8">
+				<ng-container *ngIf="model.staffPrice > 0 || model.staffPrice === 0; else noStaffPrice">
+					<s>{{ model.price }}</s>
+					{{ model.staffPrice }}
+				</ng-container>
+				<ng-template #noStaffPrice>{{ model.price }}</ng-template>
+			</div>
+		</div>
+<!--
+		<div class="row">
+			<div class="col s12 m4"><b>Текущая транзакция</b></div>
+			<div class="col s12 m8">{{ getTransaction(model.pendingTransaction) }}</div>
+		</div>
+		<div class="row">
+			<div class="col s12 m4"><b>Примечание администратора</b></div>
+			<div class="col s12 m8">{{ model.staffNote || '-' }}</div>
+		</div>
+-->
+		<div class="row">
+			<div class="col s12 m4"><b>Примечание пользователя</b></div>
+			<div class="col s12 m8">{{ model.note || '-' }}</div>
+		</div>
+
+	</div>
+
+	<div class="modal-footer">
+		<a (click)="closeModal(true)" class="btn waves-effect waves-light">
+			<i class="material-icons right">check_circle</i>
+			Продолжить
+		</a>
+		<a (click)="closeModal(false)" class="modal-action modal-close waves-effect waves-light btn-flat">
+			<i class="material-icons right">cancel</i>
+			Отменить
+		</a>
+	</div>
+</div>

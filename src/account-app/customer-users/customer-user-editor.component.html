@@ -1,0 +1,101 @@
+<h3 *ngIf="backRouteUrl" class="header">
+	<!--<a (click)="onBackClick($event)">-->
+	<!--<a (click)="onBackClick($event)" [href]="backRouteUrl">-->
+	<a [routerUrlLink]="backRouteUrl">
+		<i class="material-icons small">arrow_back</i>
+		Назад
+	</a>
+</h3>
+
+<h4>Профиль пользователя</h4>
+
+<div class="card">
+
+	<form materialize [formGroup]="customerUserForm" novalidate class="col s12">
+
+		<div class="row">
+			<div class="input-field col s12 m4">
+				<input [formControl]="customerUserForm.controls['lastName']" [class.invalid]="isInvalidControl('lastName')" type="text" id="last-name">
+				<label [attr.data-error]="formErrors.lastName" for="last-name">Фамилия</label>
+			</div>
+
+			<div class="input-field col s12 m4">
+				<input [formControl]="customerUserForm.controls['firstName']" [class.invalid]="isInvalidControl('firstName')" type="text" id="first-name">
+				<label [attr.data-error]="formErrors.firstName" for="first-name">Имя</label>
+			</div>
+
+			<div class="input-field col s12 m4">
+				<input [formControl]="customerUserForm.controls['middleName']" [class.invalid]="isInvalidControl('middleName')" type="text" id="middle-name">
+				<label [attr.data-error]="formErrors.middleName" for="middle-name">Отчество</label>
+			</div>
+
+		</div>
+
+		<div class="row">
+			<div class="input-field col s12 m6">
+				<input disabled [formControl]="customerUserForm.controls['email']" [class.invalid]="isInvalidControl('email')" type="email" id="email">
+				<label [attr.data-error]="formErrors.email" for="email">E-mail</label>
+			</div>
+		</div>
+
+			<div class="row">
+
+			<div class="input-field col s12 m6">
+				<input disabled [formControl]="customerUserForm.controls['local.password']" [class.invalid]="isInvalidControl('local.password')" type="password" id="password">
+				<label [class.active]="isInvalidControl('local.password')" [attr.data-error]="formErrors['local.password']" for="password">Пароль</label>
+			</div>
+
+			<div class="input-field col s12 m6">
+				<input disabled [formControl]="customerUserForm.controls['passwordAgain']" [class.invalid]="isInvalidControl('passwordAgain')" type="password" id="password-again">
+				<label [class.active]="isInvalidControl('passwordAgain')" [attr.data-error]="formErrors.passwordAgain" for="password-again">Пароль повторно</label>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="input-field col s12 m6">
+				<input disabled [formControl]="customerUserForm.controls['phone']"  [class.invalid]="isInvalidControl('phone')" type="tel" id="phone">
+				<label [attr.data-error]="formErrors.phone" for="phone">Телефон</label>
+			</div>
+
+			<div class="input-field col s12 m6">
+				<input disabled [formControl]="customerUserForm.controls['phoneAdditional']" [class.invalid]="isInvalidControl('phoneAdditional')" type="tel" id="phoneAdditional">
+				<label [attr.data-error]="formErrors.phoneAdditional" for="phoneAdditional">Доп. телефон</label>
+			</div>
+		</div>
+<!--
+		<div class="row">
+			<div class="input-field col s12 m6">
+				<select materialize="material_select" [formControl]="customerUserForm.controls['state']" [class.invalid]="isInvalidControl('state')" id="state">
+					<option value="active">Активен</option>
+					<option value="inactive">Неактивен</option>
+					<option value="suspended">Отключен</option>
+					<option value="merged">Объединен</option>
+				</select>
+				<label [attr.data-error]="formErrors.state" for="state">Статус</label>
+			</div>
+
+			<div class="input-field col s12 m6">
+				<input [formControl]="customerUserForm.controls['bonusHours']" [class.invalid]="isInvalidControl('bonusHours')" type="text" id="bonusHours">
+				<label [attr.data-error]="formErrors.bonusHours" for="bonusHours">Бонусные часы</label>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="input-field col s12 m6">
+				<input [formControl]="customerUserForm.controls['balance']" [class.invalid]="isInvalidControl('balance')" type="text" id="balance">
+				<label [attr.data-error]="formErrors.balance" for="balance">Баланс</label>
+			</div>
+		</div>
+-->
+
+	</form>
+</div>
+
+<div class="row">
+	<div class="input-field col s12">
+		<button [disabled]="customerUserForm.pristine" (click)="onSubmit()" class="btn waves-effect waves-light">
+			<i class="material-icons right">save</i>
+			Сохранить
+		</button>
+	</div>
+</div>

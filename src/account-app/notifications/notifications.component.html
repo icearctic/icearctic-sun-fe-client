@@ -1,0 +1,73 @@
+<div class="row">
+	<div class="col s12">
+		<div class="page-title">Оповещения</div>
+	</div>
+
+</div>
+
+<div class="row">
+
+	<div class="col s12">
+
+		<ul class="pagination">
+			<ng-container *ngIf="notificationsPage > 1; else pageLeftDisabled">
+				<li>
+					<a (click)="fetchNotifications(notificationsPage - 1)" class="waves-effect">
+						<i class="material-icons">chevron_left</i>
+					</a>
+				</li>
+			</ng-container>
+			<ng-template #pageLeftDisabled>
+				<li class="disabled">
+					<i class="material-icons">chevron_left</i>
+				</li>
+			</ng-template>
+
+			<ng-container *ngFor="let page of notificationsPages">
+				<ng-container *ngIf="notificationsPage !== page; else pageDisabled">
+					<li class="waves-effect">
+						<a (click)="fetchNotifications(page)">{{ page }}</a>
+					</li>
+				</ng-container>
+				<ng-template #pageDisabled>
+					<li class="active"><a>{{ page }}</a></li>
+				</ng-template>
+			</ng-container>
+
+			<ng-container *ngIf="notificationsPage < notificationsPages.length; else pageRightDisabled">
+				<li>
+					<a (click)="fetchNotifications(notificationsPage + 1)" class="waves-effect">
+						<i class="material-icons">chevron_right</i>
+					</a>
+				</li>
+			</ng-container>
+			<ng-template #pageRightDisabled>
+				<li class="disabled">
+					<i class="material-icons">chevron_right</i>
+				</li>
+			</ng-template>
+		</ul>
+
+		<table materialize class="bordered highlight responsive-table">
+			<thead>
+			<tr>
+				<th>Время</th>
+				<th>Сообщение</th>
+				<th></th>
+			</tr>
+			</thead>
+
+			<tbody>
+				<tr *ngFor="let notification of notifications" [class.read]="notification.read">
+
+					<td>{{ notification.createdAt | date:'short' }}</td>
+					<td>{{ getMessage(notification) }}</td>
+					<td>
+						<a (click)="toggleRead(notification)" class="btn-floating btn waves-effect waves-light orange"><i class="material-icons">visibility</i></a>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+
+	</div>
+</div>

@@ -1,0 +1,116 @@
+<sr-reservation-cancellation-modal #cancellationModal></sr-reservation-cancellation-modal>
+
+<div class="row">
+
+	<div class="col s12" *ngIf="reservations?.length">
+
+		<ul class="pagination">
+			<ng-container *ngIf="reservationsPage > 1; else pageLeftDisabled">
+				<li>
+					<a (click)="fetchReservations(reservationsPage - 1)" class="waves-effect">
+						<i class="material-icons">chevron_left</i>
+					</a>
+				</li>
+			</ng-container>
+			<ng-template #pageLeftDisabled>
+				<li class="disabled">
+					<i class="material-icons">chevron_left</i>
+				</li>
+			</ng-template>
+
+			<ng-container *ngFor="let page of reservationsPages">
+				<ng-container *ngIf="reservationsPage !== page; else pageDisabled">
+					<li class="waves-effect">
+						<a (click)="fetchReservations(page)">{{ page }}</a>
+					</li>
+				</ng-container>
+				<ng-template #pageDisabled>
+					<li class="active"><a>{{ page }}</a></li>
+				</ng-template>
+			</ng-container>
+
+			<ng-container *ngIf="reservationsPage < reservationsPages.length; else pageRightDisabled">
+				<li>
+					<a (click)="fetchReservations(reservationsPage + 1)" class="waves-effect">
+						<i class="material-icons">chevron_right</i>
+					</a>
+				</li>
+			</ng-container>
+			<ng-template #pageRightDisabled>
+				<li class="disabled">
+					<i class="material-icons">chevron_right</i>
+				</li>
+			</ng-template>
+		</ul>
+
+		<table materialize class="bordered highlight responsive-table">
+			<thead>
+			<tr>
+				<th>Дата</th>
+				<th>Время</th>
+				<th>Кабинет</th>
+				<th>Тип</th>
+				<th>Статус</th>
+				<th>Расчет</th>
+				<th>Оплата</th>
+				<th>Долг</th>
+				<th>Цена</th>
+<!--
+				<th>Создано</th>
+				<th>Обновлено</th>
+-->
+				<th></th>
+			</tr>
+			</thead>
+
+			<tbody>
+				<tr *ngFor="let reservation of reservations" [class.cancelled]="reservation.state === 'cancelled'" [class.debt]="reservation.paymentDebt" class="reservation">
+
+					<td>{{ reservation.dates.start | date:'shortDate' }}</td>
+					<td>{{ reservation.dates.start | date:'HH:mm' }}-{{ reservation.dates.end | date:'HH:mm' }}</td>
+					<td>{{ reservation.cabinet }}</td>
+					<td>{{ getKind(reservation.kind) }}</td>
+					<td>{{ getState(reservation.state) }}</td>
+					<td>{{ getPaymentKind(reservation.paymentKind) }}</td>
+					<td>{{ getPaymentState(reservation.paymentState) }}</td>
+					<td>{{ reservation.paymentDebt }}</td>
+					<td>
+						<ng-container *ngIf="reservation.staffPrice > 0 || reservation.staffPrice === 0; else noStaffPrice">
+							<s>{{ reservation.price }}</s>
+							{{ reservation.staffPrice }}
+						</ng-container>
+						<ng-template #noStaffPrice>{{ reservation.price }}</ng-template>
+					</td>
+<!--
+					<td>{{ reservation.createdAt | date:'shortDate' }}</td>
+					<td>{{ reservation.updatedAt | date:'shortDate' }}</td>
+-->
+					<td>
+						<button
+							*ngIf="isCancellableReservation(reservation)"
+							type="button" (click)="onCancel(reservation)" class="btn waves-effect waves-light orange accent-4"
+						>Отменить</button>
+					</td>
+<!--
+					<td>
+						<a [routerLink]="['/reservations/edit', reservation._id]" [queryParams]="{ backRoute: '/reservations' }" class="btn-floating btn waves-effect waves-light orange"><i class="material-icons">edit</i></a>
+					</td>
+-->
+				</tr>
+			</tbody>
+		</table>
+<!--
+		<div *ngIf="reservationsPages.length && reservations?.length">
+			<p class="right-align">
+				<b>Итого:</b>
+				{{ getPricesTotal() }}
+			</p>
+		</div>
+-->
+
+	</div>
+
+	<div class="col s12" *ngIf="!reservations?.length">
+		Не создано ни одной брони
+	</div>
+</div>

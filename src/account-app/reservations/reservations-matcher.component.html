@@ -1,0 +1,94 @@
+<div class="row">
+	<div class="col s12">
+		<h2 class="h4 heading primary-text">Подбор брони</h2>
+	</div>
+
+	<form materialize [formGroup]="conditionForm" (ngSubmit)="onMatchingSubmit()" novalidate>
+		<div class="row">
+
+			<div class="col s12">
+				Кабинеты
+				<br>
+				<select materialize="material_select" [materializeSelectOptions]="cabinets" [formControl]="conditionForm.controls['cabinets']" multiple>
+					<option value="" disabled>Все</option>
+					<!--<option value="" disabled></option>-->
+					<option *ngFor="let cabinet of cabinets" [ngValue]="cabinet">{{ cabinet }}</option>
+				</select>
+			</div>
+
+			<div class="col s12">
+				Даты
+				<br>
+				<!--<label [class.active]="conditionForm.controls['dateStart'].value" for="date-start">С даты</label>-->
+				С
+				<input
+					materialize="pickadate"
+					[formControl]="conditionForm.controls['dateStart']"
+					type="text"
+					id="date-start"
+				>
+				<!--<label [class.active]="conditionForm.controls['dateEnd'].value" for="date-end">По дату</label>-->
+				по
+				<input
+					materialize="pickadate"
+					[formControl]="conditionForm.controls['dateEnd']"
+					type="text"
+					id="date-end"
+				>
+			</div>
+
+			<div class="col s12">
+				Временной промежуток
+				<br>
+				<sr-time-range [startControl]="conditionForm.controls['timeStart']" [endControl]="conditionForm.controls['timeEnd']"></sr-time-range>
+			</div>
+
+			<div class="col s12">
+				Минимальная длительность
+				<br>
+				<select materialize="material_select" [materializeSelectOptions]="durations" [formControl]="conditionForm.controls['duration']">
+					<option value="">&nbsp;</option>
+					<option *ngFor="let duration of durations" [ngValue]="duration">{{ duration }}</option>
+				</select>
+			</div>
+
+			<div class="col s12">
+				<button class="btn waves-effect waves-light">
+					<i class="material-icons right">search</i>
+					Искать
+				</button>
+			</div>
+		</div>
+	</form>
+
+	<div class="col s12">
+
+		<ng-container *ngIf="matches">
+			<p></p>
+			<h5 *ngIf="matches.length; else zeroMatches">Найдено {{ matches.length }}:</h5>
+
+			<div *ngFor="let match of matches" class="card condition-card">
+				<a (click)="addReservation(match)" class="btn-floating btn waves-effect waves-light green">
+					<i class="material-icons">add</i>
+				</a>
+
+				<div class="card-content">
+					<span class="card-title">{{ match.date }}</span>
+					<p>
+						Время: {{ match.timeStart }}-{{ match.timeEnd }}
+					</p>
+					<p>
+						Кабинет: <span *ngIf="match.cabinet; else allCabinets">{{ match.cabinet }}</span>
+						<ng-template #allCabinets>все</ng-template>
+					</p>
+				</div>
+			</div>
+
+			<ng-template #zeroMatches>
+				<h5>По заданным критериям вариантов для бронирования нет</h5>
+			</ng-template>
+		</ng-container>
+
+	</div>
+
+</div>
